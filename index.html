@@ -6,10 +6,10 @@
   <title>Jingwen Pan</title>
   <style>
     :root {
-      --text: #1f1f1f;
-      --muted: #5f6368;
-      --link: #0b57d0;
-      --link-hover: #0842a0;
+      --text: #1a1a1a;
+      --muted: #7a7a78;
+      --link: #1a1a1a;
+      --link-hover: #4a4a4a;
       --rule: #e3e3e3;
       --surface: #fff;
       --card: #fff;
@@ -35,7 +35,7 @@
     body {
       margin: 0;
       color: var(--text);
-      font: 17px/1.65 Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font: 17px/1.65 Newsreader, Georgia, "Times New Roman", serif;
       background: var(--surface);
     }
     main {
@@ -45,7 +45,9 @@
     }
     header {
       padding: 1.5rem 0 0.35rem;
+      color: #1a1a1a;
     }
+    header .meta, header .links { color: #4a4a4a; }
     h1 {
       margin: 0 0 0.4rem;
       font-size: 3.25rem;
@@ -60,19 +62,27 @@
       color: var(--link);
       text-decoration: none;
       text-underline-offset: 0.18em;
+      font-weight: 700;
     }
     a:hover { color: var(--link-hover); text-decoration: underline; }
     header + h2 { margin-top: 2rem; }
     h2 {
       margin: 2.75rem 0 1rem;
-      font-size: 0.95rem;
-      font-weight: 500;
-      letter-spacing: 0;
+      font-family: Oxanium, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--muted);
     }
-    p { margin: 0 0 1rem; font-size: 1rem; color: #3c4043; }
+    p { margin: 0 0 1rem; font-size: 19px; color: #1a1a1a; }
     p strong { color: var(--text); font-weight: 500; }
+    a.prof { font-family: Newsreader, Georgia, "Times New Roman", serif; font-weight: 700; color: var(--text); }
+    a.prof:hover { color: var(--link-hover); }
+    strong.area { font-weight: 700; }
+    strong.school { font-weight: 700; }
     .project {
+      position: relative;
       display: grid;
       grid-template-columns: 17.5rem 1fr;
       gap: 1.25rem 0.1rem;
@@ -86,10 +96,18 @@
     .project .thumb {
       width: 100%;
     }
+    .project .thumb .overlay {
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      background: #1a1a1a;
+      color: #fff;
+      border-radius: 1.1rem 0 0.5rem 0;
+    }
     .project img {
       display: block;
       width: 90%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 10;
       height: auto;
       object-fit: contain;
       object-position: center;
@@ -99,7 +117,7 @@
     .project h3 {
       margin: 0;
       font-size: 0.9rem;
-      font-weight: 500;
+      font-weight: 700;
       letter-spacing: -0.01em;
       line-height: 1.35;
     }
@@ -113,8 +131,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.4rem;
-      margin: 0 0 0 0.45rem;
-      vertical-align: middle;
+      margin: 0 0 0.4rem 0;
     }
     .project .status,
     .project .role {
@@ -124,7 +141,7 @@
       border: 1px solid #000000;
       border-radius: 0.5rem;
       background: #fff;
-      color: #3c4043;
+      color: #4a4a4a;
       font-size: 0.7rem;
       font-weight: 500;
       letter-spacing: 0.01em;
@@ -139,10 +156,22 @@
     }
     .project .skill {
       display: inline-block;
-      padding: 0.18rem 0.7rem;
-      border-radius: 999px;
-      font-weight: 500;
-      line-height: 1.45;
+      padding: 0.3rem 0.65rem;
+      border: 1px solid #1a1a1a;
+      border-radius: 2px;
+      background: transparent;
+      color: #1a1a1a;
+      font-family: Oxanium, monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      transition: background 220ms ease, color 220ms ease;
+      cursor: default;
+    }
+    .project .skill:hover {
+      background: #1a1a1a;
+      color: #fff;
     }
     .skill-mixed { color: var(--chip-blue-ink); background: var(--chip-blue); }
     .skill-proactive { color: var(--chip-green-ink); background: var(--chip-green); }
@@ -157,52 +186,50 @@
     .project .content {
       font-size: 0.8rem;
     }
-    .project .authors { margin: 0.15rem 0 0; color: #3c4043; }
-    .project .authors strong { color: var(--text); font-weight: 500; }
-    .project .submission { margin: 0.15rem 0 0; color: var(--muted); }
+    .project .authors { margin: 0.15rem 0 0; color: #1a1a1a; }
+    .project .authors strong { color: var(--text); font-weight: 700; }
+    .project .submission { margin: 0.15rem 0 0; color: #4a4a4a; }
     .project .content {
       margin: 0.85rem 0 0;
       padding: 0.1rem 0 0.1rem 0.85rem;
       border-left: 3px solid #1f1f1f;
-      color: #3c4043;
+      color: #1a1a1a;
     }
     .project .note {
       margin: 0.45rem 0 0;
-      color: var(--muted);
+      color: #4a4a4a;
       font-size: 0.7rem;
     }
+    .project .note.eq { font-size: inherit; }
     .project p { margin: 0.35rem 0 0.25rem; }
     .project .out a { margin-right: 0.75rem; font-size: 0.92rem; }
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Oxanium:wght@700&display=swap" />
 </head>
 <body>
   <main>
     <header>
       <h1>Jingwen Pan</h1>
       <div class="meta">
-        ECE @ CMU, CS & DS @ UW-Madison<br>
+        <strong class="school">ECE @ CMU, CS & DS @ UW-Madison</strong><br>
       </div>
     </header>
 
     <h2>About Me</h2>
     <p>
-      Hello! I am an M.S. student in Electrical and Computer Engineering with a <a href="https://www.ece.cmu.edu/academics/ms-ece/concentrations.html">concentration</a> in AI/ML Systems at Carnegie Mellon University.
-      I received my B.S. in Computer Sciences and Data Science from the University of Wisconsin-Madison.
+      Hello! I am an M.S. student in Electrical and Computer Engineering at Carnegie Mellon University, concentrating in <a href="https://www.ece.cmu.edu/academics/ms-ece/concentrations.html">AI/ML Systems</a>.
+      I earned my B.S. in Computer Sciences and Data Science from the University of Wisconsin-Madison.
     
-      I currently work on research projects advised by <a href="https://nikmartelaro.com/">Professor Nikolas Martelaro</a> at Carnegie Mellon University and <a href="https://spdow.ucsd.edu/">Professor Steven Dow</a> at the University of California, San Diego.
-      Previously, I worked on a project advised by <a href="https://vikrammohanty.com/">Dr. Vikram Mohanty</a> and <a href="http://kittur.org/">Professor Aniket Kittur</a> at Carnegie Mellon University.
+      I am currently collaborating with <a class="prof" href="https://nikmartelaro.com/">Professor Nikolas Martelaro</a> at Carnegie Mellon University and <a class="prof" href="https://spdow.ucsd.edu/">Professor Steven Dow</a> at the University of California, San Diego.
+      Previously, I worked with <a class="prof" href="http://kittur.org/">Professor Aniket Kittur</a> and <a href="https://vikrammohanty.com/">Dr. Vikram Mohanty</a> at Carnegie Mellon University.
 
-      As an undergraduate, I worked with <a href="https://jacob.thebault-spieker.com/">Professor Jacob Thebault-Spieker</a> at the University of Wisconsin-Madison.
+      As an undergraduate, I did research with <a class="prof" href="https://jacob.thebault-spieker.com/">Professor Jacob Thebault-Spieker</a> at the University of Wisconsin-Madison.
     </p>
     <p>
-      My research interests are <strong>Human-Computer Interaction</strong> and <strong>Human-AI Interaction</strong>. 
-      I build mixed-initiative AI systems that infer people's processes and intentions from their activities (e.g., design), and use this understanding to decide when to intervene and what support to offer, while minimizing disruption and preserving people's agency and ownership of their thinking.
-
-      I am also interested in incorporating human expertise (e.g., tacit knowledge) into AI systems and developing personalized AI assistance that adapts to people's individual needs, preferences, and working styles. </p>
+      My research directions are <strong class="area">Human-Computer Interaction</strong> and <strong class="area">Human-AI Interaction</strong>. I am interested in (1) exploring how an AI collaborator can accurately understand people's intentions and thinking processes, (2) building proactive AI systems that use this understanding to decide when and how to offer support, and (3) studying how people negotiate control and maintain agency when interacting with such systems. </p>
 
     <p>
       Outside of research, I love weightlifting and cooking.
@@ -213,13 +240,8 @@
         <img src="images/Generated Image November 17, 2026 - 12_51AM.png" alt="Canvas with a proactive AI suggestion card" />
       </div>
       <div>
-        <h3>Investigating How Designers Perceive User Modeling in Proactive AI Assistants</h3>
-        <div class="skills">
-          <span class="skill skill-mixed">Mixed-Initiative Interaction</span>
-          <span class="skill skill-proactive">Proactive AI</span>
-          <span class="skill skill-design">Design</span>
-        </div>
-        <div class="submission">In preparation for submission to the 1st Human-AI Interaction Conference (HAIC '27)</div>
+        <h3>Proactive AI Assistant for Design</h3>
+        <div class="submission">In preparation for submission to the ACM Symposium on User Interface Software and Technology (UIST '27)</div>
         
         
       </div>
@@ -228,17 +250,11 @@
     <article class="project">
       <div class="thumb">
         <img src="images/woz_proactive.png" alt="Canvas with a proactive AI suggestion card" />
+        <span class="skill overlay">Co-second author</span>
       </div>
       <div>
-        <h3>Investigating How Designers Perceive the Timing and Content of Proactive AI-generated Feedback <span class="labels"><span class="role">Co-second author</span></span></h3>
-        <div class="skills">
-          <span class="skill skill-woz">Wizard-of-Oz</span>
-          <span class="skill skill-mixed">Mixed-Initiative Interaction</span>
-          <span class="skill skill-proactive">Proactive AI</span>
-          <span class="skill skill-design">Design</span>
-        </div>
-        <div class="authors">Howard Ziyu Han, Sirui Tao<sup>*</sup>, <strong>Jingwen Pan</strong><sup>*</sup>, Seung Heon Song<sup>*</sup>, Steven P. Dow, Nikolas Martelaro</div>
-        <div class="note">* indicates equal contribution</div>
+        <h3>Investigating How Designers Perceive the Timing and Content of Proactive AI-generated Feedback</h3>
+        <div class="authors">Howard Ziyu Han, Sirui Tao<sup>*</sup>, <strong>Jingwen Pan</strong><sup>*</sup>, Seung Heon Song<sup>*</sup>, Steven P. Dow, Nikolas Martelaro <span class="note eq">(* equal contribution)</span></div>
         <div class="submission">Under review at the ACM Conference on
           Human Factors in Computing Systems (CHI '27)</div>
         <div class="content">Imagine you are working to solve a design problem. An AI assistant watches your work and proactively provides feedback to help you (yay!). When should the assistant intervene, and what feedback should it provide? We created a Wizard-of-Oz system where designers received in-situ, AI-generated perspectives, mediated by a human wizard. In a study with 20 designers, participants rated each intervention for timeliness and usefulness. Our study offers implications for future autonomous proactive design support.
@@ -249,32 +265,11 @@
 
     <article class="project">
       <div class="thumb">
-        <img src="images/analogy.png" alt="Canvas with a proactive AI suggestion card" />
-      </div>
-      <div>
-        <h3>Visualizing Analogical Innovation with Generative AI </h3>
-        <div class="skills">
-          <span class="skill skill-analogical">Analogical Reasoning</span>
-          <span class="skill skill-genai">Generative AI</span>
-        </div>
-        <div class="content">Imagine you are on a team designing a laundry solution that uses less water. You draw analogical inspiration from mycelium foams that absorb oil films in polluted water, and propose a waterless cleaning patch that uses mycelium to lift and isolate dirt through physical adsorption. 
-          This project builds a system that generates images that illustrate these analogical innovation ideas through image scaffolding and that inspire new ideas.
-        </div>
-      </div>
-    </article>
-
-    <article class="project">
-      <div class="thumb">
         <img src="images/cscw.png" alt="Project thumbnail" />
       </div>
       <div>
         <h3>Understanding User Perceptions of Safety Information in Navigational Tools</h3>
-        <div class="skills">
-          <span class="skill skill-explainable">Explainable Interfaces</span>
-          <span class="skill skill-nav">Navigation Systems</span>
-        </div>
-        <div class="submission">Rejected by the ACM Conference on Computer-Supported Cooperative Work and Social Computing (CSCW)</div>
-        <div class="note">Note: Inspired by my colleague <a href="https://dylantao.github.io/">Sirui</a>, I include the rejected paper.</div>
+        <div class="submission">Submitted to the ACM Conference on Computer-Supported Cooperative Work and Social Computing (CSCW)</div>
         <div class="content">Imagine you open your phone's navigation app to find a route to your destination. The app shows you routes with safety information and explanations.
         How do you perceive the safety information, and how does it influence your route choice? How do different explanations influence your perception? We investigated these questions through a mixed-methods study with 31 participants and provided insights for future navigation systems.
           
